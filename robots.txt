@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://slowtiger.vercel.app/sitemap.xml
