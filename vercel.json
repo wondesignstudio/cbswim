@@ -2,7 +2,7 @@
   "trailingSlash": true,
   "headers": [
     {
-      "source": "/(img|fonts|snd)/(.*)",
+      "source": "/(img|fonts|snd|doom)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
