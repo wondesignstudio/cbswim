@@ -2,9 +2,9 @@ PLAYLISTS = [
     {
         "slug": "christmas-2012-new-york",
         "name": "2012 뉴욕의 크리스마스",
-        "kind": "크리스마스 플레이리스트",
-        "title": "크리스마스 플레이리스트 · 2012 뉴욕의 크리스마스",
-        "desc": "2012년 크리스마스 뉴욕에서 직접 찍은 사진과 듣는 크리스마스 팝, 캐럴, 재즈 21곡. 머라이어 캐리부터 빙 크로스비, 프랭크 시나트라까지.",
+        "kind": "크리스마스에 듣기 좋은 노래",
+        "title": "크리스마스에 듣기 좋은 노래 21곡 · 팝 캐럴과 재즈 플레이리스트",
+        "desc": "크리스마스에 듣기 좋은 노래 21곡. 신나는 팝 캐럴은 머라이어 캐리와 아리아나 그란데, 잔잔한 재즈 캐럴은 빙 크로스비와 프랭크 시나트라. 뉴욕에서 직접 찍은 사진과 이어 들어요.",
         "meta": "21곡 · 2012년 12월 뉴욕에서 찍은 사진",
         "youtube": "94XznLjNWLA",
         "spotify": None,
@@ -47,9 +47,9 @@ PLAYLISTS = [
     {
         "slug": "mac-miller-frank-ocean",
         "name": "Mac Miller & Frank Ocean",
-        "kind": "맥 밀러 · 프랭크 오션 플레이리스트",
-        "title": "Mac Miller & Frank Ocean 플레이리스트 · 맥 밀러 프랭크 오션",
-        "desc": "맥 밀러와 프랭크 오션이 한 무대에 서면 어떨까 상상하며 고른 17곡, 1시간 14분. 사진은 전부 뉴욕에서 찍었어요.",
+        "kind": "맥 밀러 · 프랭크 오션 노래 추천",
+        "title": "맥 밀러 · 프랭크 오션 노래 추천 17곡 · Mac Miller & Frank Ocean 플레이리스트",
+        "desc": "맥 밀러 8곡과 프랭크 오션 9곡, 1시간 14분. Swimming, Circles, Blonde, channel ORANGE에서 골랐어요. 둘이 한 무대에 서면 어떨까 상상하며 만든 힙합, R&B 플레이리스트예요.",
         "meta": "17곡 · 1시간 14분 · 뉴욕에서 찍은 사진",
         "youtube": "RuLGMpBYvYk",
         "spotify": "https://open.spotify.com/playlist/1oY17rkYMXYw228JZkxj3y",
@@ -85,9 +85,9 @@ PLAYLISTS = [
     {
         "slug": "sunset-soul-dream-pop",
         "name": "해가 진 뒤에도, 조금 더",
-        "kind": "노을 플레이리스트",
-        "title": "노을 플레이리스트 · 소울 드림팝 '해가 진 뒤에도, 조금 더'",
-        "desc": "영종도에서 해 질 때 직접 찍은 사진과 듣는 소울, 드림팝 14곡. Khruangbin, Tom Misch, Daniel Caesar, Beach House.",
+        "kind": "노을 볼 때 듣기 좋은 노래",
+        "title": "노을 볼 때 듣기 좋은 노래 14곡 · 소울과 드림팝 플레이리스트",
+        "desc": "노을 볼 때 듣기 좋은 노래 14곡. 크루앙빈, 톰 미쉬, 다니엘 시저의 소울에서 시가렛 애프터 섹스, 비치 하우스의 드림팝으로 이어져요. 사진은 영종도에서 직접 찍었어요.",
         "meta": "14곡 · 영종도에서 찍은 노을 사진",
         "youtube": "Y65HMEgRDPE",
         "spotify": None,
@@ -148,3 +148,10 @@ ALBUM = {
     "Pink + White": "Blonde", "Nights": "Blonde", "Ivy": "Blonde", "Self Control": "Blonde", "White Ferrari": "Blonde", "Godspeed": "Blonde",
 }
 GENRE = {"christmas-2012-new-york": ["크리스마스 팝", "캐럴", "재즈", "소울"], "mac-miller-frank-ocean": ["힙합", "R&B"], "sunset-soul-dream-pop": ["소울", "드림팝"]}
+
+# 검색한 사람과 AI가 첫 문단에서 바로 답을 얻도록 맨 위에 보여줘요.
+ANSWER = {
+    "christmas-2012-new-york": "신나는 노래는 머라이어 캐리의 All I Want for Christmas Is You, 아리아나 그란데의 Santa Tell Me, 시아의 Snowman이 있어요. 잔잔한 노래는 빙 크로스비의 White Christmas, 냇 킹 콜의 The Christmas Song, 프랭크 시나트라의 I'll Be Home for Christmas가 있고요. 21곡을 1시간 넘게 이어 들을 수 있어요.",
+    "mac-miller-frank-ocean": "맥 밀러는 Good News, Small Worlds, Come Back to Earth 등 8곡, 프랭크 오션은 Nights, Ivy, White Ferrari 등 9곡을 골랐어요. 1시간 14분 동안 두 사람 노래만 나와요.",
+    "sunset-soul-dream-pop": "해 지기 전에는 크루앙빈의 Texas Sun, 톰 미쉬의 Movie, 다니엘 시저의 Best Part 같은 소울이 나와요. 해가 진 뒤에는 시가렛 애프터 섹스의 Nothing's Gonna Hurt You Baby, 비치 하우스의 Space Song 같은 드림팝으로 넘어가요.",
+}

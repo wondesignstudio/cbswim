@@ -281,7 +281,7 @@ ABOUT = f"""<div class="sunk"><div class="note">
 <p>제가 찍은 사진에 실제 발매된 노래를 골라 붙여요.<br>AI 음악은 안 써요.</p>
 <hr>
 <p>사진만 올리는 것보다 어울리는 노래랑 같이 보면 더 재밌을 것 같아서 시작했어요.</p>
-<p>2012년 크리스마스 뉴욕, 영종도 노을처럼 제가 다녀온 곳에서 찍은 사진을 쓰고, 그 장면에 맞는 노래를 골라요. TV나 매장에 틀어두면 노래에 맞춰 사진이 한 장씩 넘어가요.</p>
+<p>2012년 크리스마스 뉴욕, 영종도 노을처럼 제가 다녀온 곳에서 찍은 사진을 쓰고, 그 장면에 맞는 노래를 골라요. TV에 틀어두면 노래에 맞춰 사진이 한 장씩 넘어가요.</p>
 <p class="h2">협업·촬영 문의</p>
 <p>브랜드 협업, 촬영, 사진 사용 문의 받아요. <a href="{INQUIRY}" rel="noopener">문의 남기기</a></p>
 </div></div>"""
@@ -309,8 +309,8 @@ def list_window(p, x, y):
     others = "".join(f'<p><a href="/playlist/{q["slug"]}/">{e(q["title"])}</a></p>' for q in PLAYLISTS if q is not p)
     body = f"""<div class="sunk"><div class="note">
 <h1>{e(p['name'])}</h1>
-<p>{e(p['kind'])}, {p['n']}곡 · <a href="{yt}" rel="noopener">유튜브에서 듣기</a>{spotify}</p>
-<hr>{''.join('<p>' + e(s) + '</p>' for s in p['story'])}<hr>
+<p>{e(p['kind'])} {p['n']}곡 · <a href="{yt}" rel="noopener">유튜브에서 듣기</a>{spotify}</p>
+<hr><p>{e(ANSWER[p['slug']])}</p><hr>{''.join('<p>' + e(s) + '</p>' for s in p['story'])}<hr>
 <h2 class="h2">곡 목록 — 곡 이름을 누르면 유튜브에서 그 곡부터 나와요</h2>{parts}
 <hr>{guide_html(p)}
 <hr><h2 class="h2">다른 플레이리스트</h2>{others}
@@ -435,7 +435,7 @@ def build_home():
           {"@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": f"{BRAND} {BRAND_EN}", "alternateName": ORG["alternateName"], "inLanguage": "ko-KR", "publisher": {"@id": BASE + "/#org"}},
           {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/playlist/{p['slug']}/", "name": p["title"]} for i, p in enumerate(PLAYLISTS)]}]}
     write("/", page("/", f"{BRAND} {BRAND_EN} | 직접 찍은 사진으로 만드는 플레이리스트",
-                    "슬로우타이거(Slow Tiger)는 직접 찍은 사진에 실제 발매된 노래만 골라 붙이는 사진가의 플레이리스트 유튜브 채널이에요. 크리스마스 플레이리스트, 맥 밀러 & 프랭크 오션, 노을 플레이리스트와 사진첩.",
+                    "슬로우타이거(Slow Tiger)는 직접 찍은 사진에 실제 발매된 노래만 골라 붙이는 사진가의 플레이리스트 유튜브 채널이에요. 크리스마스에 듣기 좋은 노래, 맥 밀러와 프랭크 오션 노래 추천, 노을 볼 때 듣기 좋은 노래를 모았어요.",
                     p0["hero"], ld, p0["hero"], windows))
 
 def build_playlist(p):
@@ -458,7 +458,7 @@ def build_meta():
     import re
     L = [f"# {BRAND} {BRAND_EN}", "", "> 직접 찍은 사진에 실제 발매된 노래를 골라 붙이는 사진가의 유튜브 플레이리스트 채널. AI 음악은 쓰지 않아요.", "", f"- 유튜브: {YT_CHANNEL}", f"- 인스타그램: {INSTA}", f"- 문의: {INQUIRY}", ""]
     for p in PLAYLISTS:
-        L += [f"## {p['title']}", "", f"{BASE}/playlist/{p['slug']}/", "", p["desc"], "", *p["story"], ""]
+        L += [f"## {p['title']}", "", f"{BASE}/playlist/{p['slug']}/", "", ANSWER[p["slug"]], "", *p["story"], ""]
         L += [f"- {q}: " + re.sub(r"\{([\d:]+)\}", r"\1", a) for q, a in GUIDE[p["slug"]]] + [""]
         L += [f"{t} {a} - {n}" for _, _, ts in p["parts"] for t, a, n in ts] + [""]
     open(os.path.join(OUT, "llms.txt"), "w").write("\n".join(L))
