@@ -118,6 +118,7 @@ table.lv{width:100%;border-collapse:collapse}
 .note p+p{margin-top:8px}
 .note hr{border:0;border-top:1px dashed #808080;margin:12px 0}
 .note a{color:#00e}
+.note figure{margin:0 0 18px}.note figure img{width:100%;height:auto}.note figcaption{margin-top:5px;color:#404040}
 ol.tl{list-style:none}
 ol.tl a{display:flex;gap:10px;padding:2px 3px;text-decoration:none;color:#000}
 ol.tl a:hover,ol.tl a:focus-visible{background:var(--sel);color:#fff;outline:none}
@@ -393,6 +394,8 @@ select.in{appearance:none;padding-right:20px;background:#fff url("data:image/svg
 <hr>
 <p>사진만 올리는 것보다 어울리는 노래랑 같이 보면 더 재밌을 것 같아서 시작했어요.</p>
 <p>2012년 크리스마스 뉴욕, 영종도 노을처럼 제가 다녀온 곳에서 찍은 사진을 쓰고, 그 장면에 맞는 노래를 골라요. TV에 틀어두면 노래에 맞춰 사진이 한 장씩 넘어가요.</p>
+<p class="h2">사진 모아 보기</p>
+<p><a href="/photos/new-york-winter/">뉴욕 겨울 사진 11장 · 타임스스퀘어와 맨해튼 야경</a><br><a href="/photos/yeongjongdo-sunset/">영종도 노을 사진 · 구읍뱃터 바다와 오션뷰 카페</a></p>
 <p class="h2">협업·촬영 문의</p>
 <p>브랜드 협업, 촬영, 사진 사용 문의 받아요. <a href="https://litt.ly/slowtiger" rel="noopener">문의 남기기</a></p>
 </div></div></div>
@@ -776,7 +779,7 @@ window.ST={begin:function(){if(begun||visible().length)return;var b=D.createElem
  setTimeout(function(){if(b.isConnected)b.remove()},12000)}};
 
 $$('.desk .win').forEach(reg);wins.forEach(items);draw();binPaint();
-if(DATA.here){var h=icos.filter(function(a){return a.dataset.slug===DATA.here})[0];if(h)sel([h]);var lw=D.getElementById('w-list-'+DATA.here);if(lw)show(lw)}
+if(DATA.here){var h=icos.filter(function(a){return a.dataset.slug===DATA.here})[0];if(h)sel([h]);var lw=D.getElementById('w-list-'+DATA.here)||D.getElementById('w-photo-'+DATA.here);if(lw)show(lw)}
 if(D.getElementById('w-err')){show(D.getElementById('w-err'),'chord')}
 })();
 // 효과음 연결

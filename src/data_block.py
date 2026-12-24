@@ -155,3 +155,19 @@ ANSWER = {
     "mac-miller-frank-ocean": "맥 밀러는 Good News, Small Worlds, Come Back to Earth 등 8곡, 프랭크 오션은 Nights, Ivy, White Ferrari 등 9곡을 골랐어요. 1시간 14분 동안 두 사람 노래만 나와요.",
     "sunset-soul-dream-pop": "해 지기 전에는 크루앙빈의 Texas Sun, 톰 미쉬의 Movie, 다니엘 시저의 Best Part 같은 소울이 나와요. 해가 진 뒤에는 시가렛 애프터 섹스의 Nothing's Gonna Hurt You Baby, 비치 하우스의 Space Song 같은 드림팝으로 넘어가요.",
 }
+
+# 사진 검색으로 들어올 페이지. 사진을 더하려면 photos에 이름만 넣으면 돼요.
+ALBUMS = [
+    {"slug": "new-york-winter", "doc": "NEWYORK.TXT", "name": "뉴욕 겨울 사진", "where": "뉴욕",
+     "title": "뉴욕 겨울 사진 11장 · 타임스스퀘어와 맨해튼 야경",
+     "desc": "겨울 뉴욕에서 직접 찍은 사진 11장. 자유의 여신상, 타임스스퀘어 밤거리, 라디오시티 뮤직홀, 강 건너에서 본 맨해튼 야경. 이 사진으로 만든 플레이리스트도 이어 들을 수 있어요.",
+     "intro": "자유의 여신상, 타임스스퀘어, 라디오시티 뮤직홀, 맨해튼 야경까지 겨울 뉴욕에서 직접 찍은 사진 11장이에요. 자유의 여신상은 맨해튼에서 탄 크루즈에서 찍었어요.",
+     "photos": ["xmas-liberty", "xmas-times-square", "xmas-skyline", "xmas-chandelier", "nyc-11", "xmas-street", "xmas-church", "nyc-03", "nyc-12", "nyc-01", "nyc-09"],
+     "lists": ["christmas-2012-new-york", "mac-miller-frank-ocean"]},
+    {"slug": "yeongjongdo-sunset", "doc": "YEONGJONG.TXT", "name": "영종도 노을 사진", "where": "인천 영종도",
+     "title": "영종도 노을 사진 · 구읍뱃터 바다와 오션뷰 카페",
+     "desc": "인천 영종도에서 해 질 녘에 직접 찍은 노을 사진. 구읍뱃터 쪽 바닷가 길과 오션뷰 카페 창밖 바다. 이 사진으로 만든 노을 플레이리스트도 이어 들을 수 있어요.",
+     "intro": "영종도 구읍뱃터 쪽에서 해 질 녘에 찍은 사진이에요. 오션뷰 카페에서 작업하다가 해 질 때쯤 카메라를 들고 나갔어요. 해가 지는 게 아쉬워서 계속 찍었어요.",
+     "photos": ["sunset-bridge", "sunset-cafe"],
+     "lists": ["sunset-soul-dream-pop"]},
+]

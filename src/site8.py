@@ -162,6 +162,7 @@ table.lv{width:100%;border-collapse:collapse}
 .note p+p{margin-top:8px}
 .note hr{border:0;border-top:1px dashed #808080;margin:12px 0}
 .note a{color:#00e}
+.note figure{margin:0 0 18px}.note figure img{width:100%;height:auto}.note figcaption{margin-top:5px;color:#404040}
 ol.tl{list-style:none}
 ol.tl a{display:flex;gap:10px;padding:2px 3px;text-decoration:none;color:#000}
 ol.tl a:hover,ol.tl a:focus-visible{background:var(--sel);color:#fff;outline:none}
@@ -276,12 +277,15 @@ def ph_window(x, y, hidden=True):
     return win("w-ph", "Photos", "camera", body, x, y, 540, 430, hidden=hidden,
                menu=["File", "Edit", "View", "Help"], status=[f"{len(ALL_PHOTOS)} object(s)", "Shot by Slow Tiger"])
 
+ALBUM_LINKS = "<br>".join(f'<a href="/photos/{o["slug"]}/">{e(o["title"])}</a>' for o in ALBUMS)
 ABOUT = f"""<div class="sunk"><div class="note">
 {{H}}{BRAND} {BRAND_EN}{{/H}}
 <p>제가 찍은 사진에 실제 발매된 노래를 골라 붙여요.<br>AI 음악은 안 써요.</p>
 <hr>
 <p>사진만 올리는 것보다 어울리는 노래랑 같이 보면 더 재밌을 것 같아서 시작했어요.</p>
 <p>2012년 크리스마스 뉴욕, 영종도 노을처럼 제가 다녀온 곳에서 찍은 사진을 쓰고, 그 장면에 맞는 노래를 골라요. TV에 틀어두면 노래에 맞춰 사진이 한 장씩 넘어가요.</p>
+<p class="h2">사진 모아 보기</p>
+<p>{ALBUM_LINKS}</p>
 <p class="h2">협업·촬영 문의</p>
 <p>브랜드 협업, 촬영, 사진 사용 문의 받아요. <a href="{INQUIRY}" rel="noopener">문의 남기기</a></p>
 </div></div>"""
@@ -307,15 +311,33 @@ def list_window(p, x, y):
         parts += '<ol class="tl">' + "".join(f'<li><a href="{yt}&t={secs(t)}s" rel="noopener"><span class="t">{t}</span><span>{e(s)}<br><span class="a">{e(a)}</span></span></a></li>' for t, a, s in ts) + "</ol>"
     spotify = f' · <a href="{p["spotify"]}" rel="noopener">Spotify에서 듣기</a>' if p["spotify"] else ""
     others = "".join(f'<p><a href="/playlist/{q["slug"]}/">{e(q["title"])}</a></p>' for q in PLAYLISTS if q is not p)
+    albums = "".join(f'<p><a href="/photos/{o["slug"]}/">{e(o["title"])}</a></p>' for o in ALBUMS if p["slug"] in o["lists"])
     body = f"""<div class="sunk"><div class="note">
 <h1>{e(p['name'])}</h1>
 <p>{e(p['kind'])} {p['n']}곡 · <a href="{yt}" rel="noopener">유튜브에서 듣기</a>{spotify}</p>
 <hr><p>{e(ANSWER[p['slug']])}</p><hr>{''.join('<p>' + e(s) + '</p>' for s in p['story'])}<hr>
 <h2 class="h2">곡 목록 — 곡 이름을 누르면 유튜브에서 그 곡부터 나와요</h2>{parts}
 <hr>{guide_html(p)}
-<hr><h2 class="h2">다른 플레이리스트</h2>{others}
+<hr><h2 class="h2">사진 더 보기</h2>{albums}
+<h2 class="h2">다른 플레이리스트</h2>{others}
+<p><a href="{YT_CHANNEL}" rel="noopener">유튜브 채널 {BRAND} 보기</a></p>
 </div></div>"""
     return win("w-list-" + p["slug"], f"{p['doc']} - Notepad", "note", body, x, y, 450, 480, kind="note", slug=p["slug"], opened=True, menu=["File", "Edit", "Search", "Help"])
+
+def album_window(al, x, y):
+    figs = "".join(f'<figure>{img(ph, PHOTO_ALT[ph], sizes="(max-width:760px) 100vw, 560px", eager=(i == 0))}<figcaption>{e(PHOTO_ALT[ph])}</figcaption></figure>' for i, ph in enumerate(al["photos"]))
+    lists = "".join(f'<p><a href="/playlist/{q["slug"]}/">{e(q["title"])}</a></p>' for q in PLAYLISTS if q["slug"] in al["lists"])
+    others = "".join(f'<p><a href="/photos/{o["slug"]}/">{e(o["title"])}</a></p>' for o in ALBUMS if o is not al)
+    body = f"""<div class="sunk"><div class="note">
+<h1>{e(al['name'])}</h1>
+<p>{e(al['intro'])}</p>
+<hr>{figs}
+<hr><h2 class="h2">이 사진으로 만든 플레이리스트</h2>{lists}
+<p><a href="{YT_CHANNEL}" rel="noopener">유튜브 채널 {BRAND} 보기</a></p>
+<h2 class="h2">다른 사진</h2>{others}
+<h2 class="h2">사진 사용 문의</h2><p><a href="{INQUIRY}" rel="noopener">문의 남기기</a></p>
+</div></div>"""
+    return win("w-photo-" + al["slug"], f"{al['doc']} - Notepad", "camera", body, x, y, 620, 560, kind="note", slug=al["slug"], opened=True, menu=["File", "Edit", "Search", "Help"])
 
 def contact_window(x, y):
     body = f"""<div class="dlg">{icon('mail',32)}<div><p><b>Contact Slow Tiger</b></p><p>브랜드 협업, 촬영, 사진 사용 문의는<br>litt.ly에서 받아요. 이동할까요?</p></div></div>
@@ -449,8 +471,18 @@ def build_playlist(p):
           {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": BRAND, "item": BASE + "/"}, {"@type": "ListItem", "position": 2, "name": p["kind"], "item": BASE + path}]}]}
     write(path, page(path, f"{p['title']} | {BRAND}", p["desc"], p["hero"], ld, p["hero"], windows, here=p["slug"]))
 
+def build_album(al):
+    path = f"/photos/{al['slug']}/"
+    ph0 = al["photos"][0]
+    windows = album_window(al, 120, 10) + tv_window(next(p for p in PLAYLISTS if p["slug"] == al["lists"][0]), False, 100, 20) + pl_window(130, 60, hidden=True) + common_hidden(False)
+    ld = {"@context": "https://schema.org", "@graph": [ORG,
+          {"@type": "ImageGallery", "@id": BASE + path + "#gallery", "name": al["title"], "url": BASE + path, "description": al["desc"], "inLanguage": "ko-KR", "creator": {"@id": BASE + "/#org"},
+           "image": [{"@type": "ImageObject", "contentUrl": f"{BASE}/img/{ph}-1800.webp", "name": PHOTO_ALT[ph], "caption": PHOTO_ALT[ph], "creator": {"@type": "Organization", "name": f"{BRAND} {BRAND_EN}"}, "creditText": f"{BRAND} {BRAND_EN}", "copyrightNotice": f"{BRAND} {BRAND_EN}", "acquireLicensePage": INQUIRY} for ph in al["photos"]]},
+          {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": BRAND, "item": BASE + "/"}, {"@type": "ListItem", "position": 2, "name": al["name"], "item": BASE + path}]}]}
+    write(path, page(path, f"{al['title']} | {BRAND}", al["desc"], ph0, ld, ph0, windows, here=al["slug"]))
+
 def build_meta():
-    pages = [("/", ALL_PHOTOS)] + [(f"/playlist/{p['slug']}/", p["reel"]) for p in PLAYLISTS]
+    pages = [("/", ALL_PHOTOS)] + [(f"/playlist/{p['slug']}/", p["reel"]) for p in PLAYLISTS] + [(f"/photos/{o['slug']}/", o["photos"]) for o in ALBUMS]
     rows = "".join(f"<url><loc>{BASE}{x}</loc><lastmod>{UPDATED}</lastmod>" + "".join(f"<image:image><image:loc>{BASE}/img/{ph}-1800.webp</image:loc></image:image>" for ph in phs) + "</url>\n" for x, phs in pages)
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + rows + "</urlset>\n")
     open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w").write(INDEXNOW_KEY)
@@ -461,6 +493,8 @@ def build_meta():
         L += [f"## {p['title']}", "", f"{BASE}/playlist/{p['slug']}/", "", ANSWER[p["slug"]], "", *p["story"], ""]
         L += [f"- {q}: " + re.sub(r"\{([\d:]+)\}", r"\1", a) for q, a in GUIDE[p["slug"]]] + [""]
         L += [f"{t} {a} - {n}" for _, _, ts in p["parts"] for t, a, n in ts] + [""]
+    for o in ALBUMS:
+        L += [f"## {o['title']}", "", f"{BASE}/photos/{o['slug']}/", "", o["intro"], ""] + [f"- {PHOTO_ALT[ph]}: {BASE}/img/{ph}-1800.webp" for ph in o["photos"]] + [""]
     open(os.path.join(OUT, "llms.txt"), "w").write("\n".join(L))
     err = win("w-err", "Error", "note", f'<div class="dlg">{icon("note",32)}<div><p><b>File not found</b></p><p>없는 페이지예요. 주소를 다시 확인해 주세요.</p></div></div><div class="dlg-b"><a class="btn def" href="/">OK</a></div>', 160, 120, 360, 150, top=True, can_max=False)
     open(os.path.join(OUT, "404.html"), "w").write(page("/404", f"File not found | {BRAND}", BRAND, PLAYLISTS[2]["hero"], {"@context": "https://schema.org", **ORG}, PLAYLISTS[2]["hero"], err + tv_window(PLAYLISTS[0], False, 0, 0) + pl_window(0, 0, True) + common_hidden(False), noindex=True))
@@ -499,6 +533,8 @@ if __name__ == "__main__":
     build_home()
     for p in PLAYLISTS:
         build_playlist(p)
+    for al in ALBUMS:
+        build_album(al)
     build_meta()
     build_og()
     subset_fonts()
