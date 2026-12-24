@@ -27,6 +27,27 @@ for p in PLAYLISTS:
     p.update(EXTRA[p["slug"]])
     p["n"] = sum(len(ts) for _, _, ts in p["parts"])
     p["reel"] = [p["hero"]] + p["photos"]
+# ── 검색 설정 ─────────────────────────────────────────
+UPDATED = "2026-12-24"  # 본문을 실제로 고친 날에만 바꿔요 (사이트맵 lastmod)
+# 각 검색엔진에서 받은 소유 확인 코드(content 값)만 넣으면 돼요. 비어 있으면 태그가 안 나가요.
+VERIFY = {"google-site-verification": "", "naver-site-verification": "", "msvalidate.01": ""}
+INDEXNOW_KEY = open("indexnow.key").read().strip()
+PHOTO_ALT = {
+    "xmas-liberty": "맑은 겨울 하늘 아래 뉴욕 자유의 여신상",
+    "xmas-chandelier": "대형 샹들리에와 크리스마스 리스로 꾸민 뉴욕 극장 로비",
+    "xmas-times-square": "크리스마스 시즌 밤, 사람들로 가득한 뉴욕 타임스스퀘어",
+    "xmas-street": "노란 택시가 지나는 맑은 겨울날의 뉴욕 거리",
+    "xmas-church": "겨울 나무 사이로 보이는 뉴욕의 교회와 고층 빌딩",
+    "xmas-skyline": "강 건너에서 본 뉴욕 맨해튼 야경과 구름",
+    "nyc-01": "전광판이 켜진 뉴욕의 밤거리",
+    "nyc-03": "뉴욕 타임스스퀘어의 밤, 전광판과 사람들",
+    "nyc-09": "뉴욕 고가도로 아래를 걷는 사람과 겨울 햇빛",
+    "nyc-10": "강 건너에서 본 어두운 톤의 맨해튼 야경",
+    "nyc-11": "뉴욕 라디오시티 뮤직홀의 붉은 네온 간판",
+    "nyc-12": "브로드웨이 뮤지컬 광고판이 켜진 뉴욕의 밤 교차로",
+    "sunset-bridge": "해 질 녘 영종도 바닷가 길과 가로등",
+    "sunset-cafe": "영종도 오션뷰 카페 창밖으로 보이는 해 질 녘 바다",
+}
 PHOTO_CAP = {}
 for p in PLAYLISTS:
     for ph in p["reel"]:
@@ -137,7 +158,7 @@ table.lv{width:100%;border-collapse:collapse}
 /* 메모장 */
 .note{font-size:12px;line-height:1.7;padding:6px 10px 14px;max-width:66ch;user-select:text}
 .note h1,.note .h1{font-size:22px;font-weight:700;line-height:1.35}
-.note .h2{font-weight:700;margin-top:16px}
+.note .h2{font-size:inherit;font-weight:700;margin-top:16px}
 .note p+p{margin-top:8px}
 .note hr{border:0;border-top:1px dashed #808080;margin:12px 0}
 .note a{color:#00e}
@@ -147,7 +168,7 @@ ol.tl a:hover,ol.tl a:focus-visible{background:var(--sel);color:#fff;outline:non
 ol.tl .t{width:50px;flex:none;color:#808080}
 ol.tl .a{color:#606060}
 ol.tl a:hover .t,ol.tl a:hover .a{color:#c0c0ff}
-.part-h{margin-top:12px;font-weight:700}
+.part-h{margin-top:12px;font-size:inherit;font-weight:700}
 /* 대화상자 */
 .dlg{display:flex;gap:14px;padding:14px 12px 6px}
 .dlg svg{width:32px;flex:none}
@@ -224,18 +245,18 @@ def img(name, alt="", cls="", sizes="(max-width:760px) 100vw, 560px", eager=Fals
     return (f'<img{c} src="/img/{name}-900.webp" srcset="/img/{name}-900.webp 900w, /img/{name}-1800.webp 1800w" '
             f'sizes="{sizes}" alt="{e(alt)}" {load} draggable="false">')
 
-def win(wid, title, ic, body, x, y, w, h, hidden=True, top=False, menu=None, status=None, can_max=True, kind=None, slug=None):
+def win(wid, title, ic, body, x, y, w, h, hidden=True, top=False, menu=None, status=None, can_max=True, kind=None, slug=None, opened=False):
     mb = ('<div class="mb">' + "".join(f'<button data-m="{m}">{u(m)}</button>' for m in menu) + "</div>") if menu else ""
     sb = ('<div class="sb">' + "".join(f"<span>{s}</span>" for s in status) + "</div>") if status else ""
     mx = f'<button class="tbb" data-max aria-label="Maximize">{SVG_MAX}</button>' if can_max else ""
-    return f"""<section class="win{'' if can_max else ' dw'}" id="{wid}"{f' data-kind="{kind}"' if kind else ''}{f' data-slug="{slug}"' if slug else ''} data-title="{e(title)}" style="width:{w}px;height:{h}px" hidden aria-label="{e(title)}">
+    return f"""<section class="win{'' if can_max else ' dw'}" id="{wid}"{f' data-kind="{kind}"' if kind else ''}{f' data-slug="{slug}"' if slug else ''} data-title="{e(title)}" style="width:{w}px;height:{h}px"{'' if opened else ' hidden'} aria-label="{e(title)}">
 <div class="tb">{icon(ic,16)}<span class="t">{e(title)}</span><button class="tbb" data-min aria-label="Minimize">{SVG_MIN}</button>{mx}<button class="tbb x" data-close aria-label="Close">{SVG_X}</button></div>
 {mb}<div class="wb">{body}</div>{sb}
 </section>"""
 
 def tv_window(p, top, x, y):
     idx = PLAYLISTS.index(p)
-    photos = "".join(img(ph, "" if i else f"{p['name']} — 슬로우타이거가 직접 찍은 사진", cls="ph" + (" on" if i == 0 else ""), eager=False) for i, ph in enumerate(p["reel"]))
+    photos = "".join(img(ph, PHOTO_ALT[ph], cls="ph" + (" on" if i == 0 else ""), eager=False) for i, ph in enumerate(p["reel"]))
     body = f"""<div class="tvwrap"><div class="tvbox"><div class="crt" data-ch="{idx}">{photos}<img class="tg" src="/img/tiger-white.png" alt="" width="120" height="32" draggable="false"><span class="chn">CH {idx+1}</span>
 <div class="osd"><span class="nm">{e(p['name'])}</span><span class="lead"></span><span>◀ Now showing</span></div><canvas width="120" height="90"></canvas></div></div>
 <div class="tvbar"><button class="btn" data-ch-prev>◀ CH</button><button class="btn" data-ch-next>CH ▶</button><span class="sp"></span><a class="btn" data-list href="/playlist/{p['slug']}/">Track List</a><button class="btn def" data-play>▶ Play</button></div></div>"""
@@ -250,7 +271,7 @@ def pl_window(x, y, hidden):
                menu=["File", "Edit", "View", "Help"], status=[f"{len(PLAYLISTS)} object(s)", "Real releases only"])
 
 def ph_window(x, y, hidden=True):
-    items = "".join(f'<button type="button" class="it" data-photo="{ph}" data-cap="{e(PHOTO_CAP[ph][0])}">{img(ph, PHOTO_CAP[ph][1] + " 플레이리스트에 쓴 사진, " + PHOTO_CAP[ph][0], sizes="120px")}<span>{ph.upper().replace("-", "_")[:8]}.JPG</span></button>' for ph in ALL_PHOTOS)
+    items = "".join(f'<button type="button" class="it" data-photo="{ph}" data-cap="{e(PHOTO_CAP[ph][0])}">{img(ph, PHOTO_ALT[ph], sizes="120px")}<span>{ph.upper().replace("-", "_")[:8]}.JPG</span></button>' for ph in ALL_PHOTOS)
     body = f'<div class="sunk"><div class="thumbs">{items}</div></div><div class="viewer" hidden><div class="vbar"><button class="btn" data-v="back">Back</button><button class="btn" data-v="prev">◀ Prev</button><button class="btn" data-v="next">Next ▶</button><button class="btn" data-v="show">Slide Show</button><button class="btn" data-v="wall">Wallpaper</button></div><div class="pic"><img alt="" draggable="false"></div><div class="sb"><span class="vcap"></span><span class="vnum"></span></div></div>'
     return win("w-ph", "Photos", "camera", body, x, y, 540, 430, hidden=hidden,
                menu=["File", "Edit", "View", "Help"], status=[f"{len(ALL_PHOTOS)} object(s)", "Shot by Slow Tiger"])
@@ -274,16 +295,18 @@ def list_window(p, x, y):
     parts = ""
     for name, sub, ts in p["parts"]:
         if name:
-            parts += f'<p class="part-h">{e(name)} — {e(sub)}</p>'
+            parts += f'<h3 class="part-h">{e(name)} — {e(sub)}</h3>'
         parts += '<ol class="tl">' + "".join(f'<li><a href="{yt}&t={secs(t)}s" rel="noopener"><span class="t">{t}</span><span>{e(s)}<br><span class="a">{e(a)}</span></span></a></li>' for t, a, s in ts) + "</ol>"
     spotify = f' · <a href="{p["spotify"]}" rel="noopener">Spotify에서 듣기</a>' if p["spotify"] else ""
+    others = "".join(f'<p><a href="/playlist/{q["slug"]}/">{e(q["title"])}</a></p>' for q in PLAYLISTS if q is not p)
     body = f"""<div class="sunk"><div class="note">
 <h1>{e(p['name'])}</h1>
 <p>{e(p['kind'])}, {p['n']}곡 · <a href="{yt}" rel="noopener">유튜브에서 듣기</a>{spotify}</p>
 <hr>{''.join('<p>' + e(s) + '</p>' for s in p['story'])}<hr>
-<p class="h2">곡 목록 — 곡 이름을 누르면 유튜브에서 그 곡부터 나와요</p>{parts}
+<h2 class="h2">곡 목록 — 곡 이름을 누르면 유튜브에서 그 곡부터 나와요</h2>{parts}
+<hr><h2 class="h2">다른 플레이리스트</h2>{others}
 </div></div>"""
-    return win("w-list-" + p["slug"], f"{p['doc']} - Notepad", "note", body, x, y, 450, 480, kind="note", slug=p["slug"], menu=["File", "Edit", "Search", "Help"])
+    return win("w-list-" + p["slug"], f"{p['doc']} - Notepad", "note", body, x, y, 450, 480, kind="note", slug=p["slug"], opened=True, menu=["File", "Edit", "Search", "Help"])
 
 def contact_window(x, y):
     body = f"""<div class="dlg">{icon('mail',32)}<div><p><b>Contact Slow Tiger</b></p><p>브랜드 협업, 촬영, 사진 사용 문의는<br>litt.ly에서 받아요. 이동할까요?</p></div></div>
@@ -335,6 +358,7 @@ BOOT_JS = open("boot.js").read()
 def page(path, title, desc, og, ld, wall, windows, noindex=False, here=None):
     url = BASE + path
     head_link = '<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{url}">'
+    verify = "".join(f'\n<meta name="{k}" content="{e(v)}">' for k, v in VERIFY.items() if v)
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -342,13 +366,17 @@ def page(path, title, desc, og, ld, wall, windows, noindex=False, here=None):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-{head_link}
+{head_link}{verify}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{BRAND} {BRAND_EN}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}/img/{og}-1800.webp">
+<meta property="og:image" content="{BASE}/img/{og}-og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(PHOTO_ALT[og])}">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#008080">
@@ -359,9 +387,9 @@ def page(path, title, desc, og, ld, wall, windows, noindex=False, here=None):
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
-<body class="booting">
+<body{'' if here else ' class="booting"'}>
 {sheet()}
-<div class="boot" id="boot"><div class="post"><img src="/img/tiger-white.png" alt="" width="120" height="32"><span></span><em>Press any key or click to skip</em></div><div class="boot-in"><img src="/img/tiger-white.png" alt="" width="240" height="64"><p class="bt"><b>Slow Tiger</b> 94</p><p class="bs">Photos &amp; music, slowly.</p><div class="bar"><i></i></div><p class="bc">Starting Slow Tiger 94...</p></div></div>
+<div class="boot" id="boot"{' hidden' if here else ''}><div class="post"><img src="/img/tiger-white.png" alt="" width="120" height="32"><span></span><em>Press any key or click to skip</em></div><div class="boot-in"><img src="/img/tiger-white.png" alt="" width="240" height="64"><p class="bt"><b>Slow Tiger</b> 94</p><p class="bs">Photos &amp; music, slowly.</p><div class="bar"><i></i></div><p class="bc">Starting Slow Tiger 94...</p></div></div>
 <div class="menu vol" id="vol" hidden role="dialog" aria-label="Volume"><div class="vol-in"><p>Volume</p><input type="range" min="0" max="100" orient="vertical" aria-label="Volume level"><label><input type="checkbox"> <u>M</u>ute</label></div></div>
 <main class="desk" style="background-image:url(/img/{wall}-1800.webp)">
 {desktop_icons()}
@@ -395,7 +423,7 @@ def build_home():
     windows = (tv_window(p0, True, 100, 20) + pl_window(0, 0, True) + ab_window(0, 0, True, True)
                + ph_window(150, 40) + contact_window(260, 160) + bin_window(220, 120))
     ld = {"@context": "https://schema.org", "@graph": [ORG,
-          {"@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": f"{BRAND} {BRAND_EN}", "alternateName": [BRAND, BRAND_EN], "inLanguage": "ko-KR", "publisher": {"@id": BASE + "/#org"}},
+          {"@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": f"{BRAND} {BRAND_EN}", "alternateName": ORG["alternateName"], "inLanguage": "ko-KR", "publisher": {"@id": BASE + "/#org"}},
           {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/playlist/{p['slug']}/", "name": p["title"]} for i, p in enumerate(PLAYLISTS)]}]}
     write("/", page("/", f"{BRAND} {BRAND_EN} | 직접 찍은 사진으로 만드는 플레이리스트",
                     "슬로우타이거(Slow Tiger)는 직접 찍은 사진에 실제 발매된 노래만 골라 붙이는 사진가의 플레이리스트 유튜브 채널이에요. 크리스마스 플레이리스트, 맥 밀러 & 프랭크 오션, 노을 플레이리스트와 사진첩.",
@@ -413,13 +441,21 @@ def build_playlist(p):
     write(path, page(path, f"{p['title']} | {BRAND}", p["desc"], p["hero"], ld, p["hero"], windows, here=p["slug"]))
 
 def build_meta():
-    urls = ["/"] + [f"/playlist/{p['slug']}/" for p in PLAYLISTS]
-    open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{x}</loc></url>\n" for x in urls) + "</urlset>\n")
+    pages = [("/", ALL_PHOTOS)] + [(f"/playlist/{p['slug']}/", p["reel"]) for p in PLAYLISTS]
+    rows = "".join(f"<url><loc>{BASE}{x}</loc><lastmod>{UPDATED}</lastmod>" + "".join(f"<image:image><image:loc>{BASE}/img/{ph}-1800.webp</image:loc></image:image>" for ph in phs) + "</url>\n" for x, phs in pages)
+    open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + rows + "</urlset>\n")
+    open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w").write(INDEXNOW_KEY)
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     err = win("w-err", "Error", "note", f'<div class="dlg">{icon("note",32)}<div><p><b>File not found</b></p><p>없는 페이지예요. 주소를 다시 확인해 주세요.</p></div></div><div class="dlg-b"><a class="btn def" href="/">OK</a></div>', 160, 120, 360, 150, top=True, can_max=False)
     open(os.path.join(OUT, "404.html"), "w").write(page("/404", f"File not found | {BRAND}", BRAND, PLAYLISTS[2]["hero"], {"@context": "https://schema.org", **ORG}, PLAYLISTS[2]["hero"], err + tv_window(PLAYLISTS[0], False, 0, 0) + pl_window(0, 0, True) + common_hidden(False), noindex=True))
     open(os.path.join(OUT, "vercel.json"), "w").write(json.dumps({"trailingSlash": True, "headers": [
         {"source": "/(img|fonts|snd|doom)/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]}]}, indent=2))
+
+def build_og():  # 카카오톡·네이버 공유 미리보기용 1200x630 JPG
+    from PIL import Image, ImageOps
+    for p in PLAYLISTS:
+        im = Image.open(f"img/{p['hero']}-1800.webp").convert("RGB")
+        ImageOps.fit(im, (1200, 630)).save(os.path.join(OUT, "img", p["hero"] + "-og.jpg"), quality=86)
 
 KS = "".join(bytes([a, b]).decode("euc-kr") for a in range(0xB0, 0xC9) for b in range(0xA1, 0xFF)) + "─│┌┐└┘├┤═♪★☆■▶◀"
 
@@ -448,6 +484,7 @@ if __name__ == "__main__":
     for p in PLAYLISTS:
         build_playlist(p)
     build_meta()
+    build_og()
     subset_fonts()
     for junk in ["slow-tiger-noback-orange.png", "tiger-256.png", "mac-title-900.webp", "mac-title-1800.webp"]:
         fp = os.path.join(OUT, "img", junk)

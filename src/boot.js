@@ -12,7 +12,8 @@
  EV.forEach(function(e){D.addEventListener(e,wake,true)});
  function desk(){if(!D.body.classList.contains('booting'))return;T.forEach(clearTimeout);boot.hidden=true;D.body.classList.remove('booting');}
  function start(){if(!D.body.classList.contains('booting'))return;desk();try{sessionStorage.setItem('st94-on','1')}catch(e){}due=true;if(S.live())ring();setTimeout(function(){window.ST.begin()},700);}
- if(seen){desk();setTimeout(function(){window.ST.begin()},400);}
+ if(!D.body.classList.contains('booting')){try{sessionStorage.setItem('st94-on','1')}catch(e){}}
+ else if(seen){desk();setTimeout(function(){window.ST.begin()},400);}
  else if(still)start();
  else{var L=['Slow Tiger BIOS v4.00.94\nCopyright (C) 1994, Slow Tiger\n\n','Memory Test :  ','\n\nDetecting Primary Master   ... PLAYLISTS\n','Detecting Primary Slave    ... PHOTOS\n','Detecting Floppy Drive A:  ... 1.44M, 3.5 in.\n','\nStarting Slow Tiger 94...'],t=0;
   ptx.textContent=L[0]+L[1];for(var i=1;i<=8;i++)(function(i){T.push(setTimeout(function(){ptx.textContent=L[0]+L[1]+(i*2048)+'K'+(i===8?' OK':'')},i*55));})(i);
