@@ -120,3 +120,31 @@ PLAYLISTS = [
     },
 ]
 
+# 골라 듣기: 사람이 실제로 궁금해할 것에 답해요. 확인된 사실만 쓰고, {32:26}은 유튜브 그 시간 링크가 돼요.
+GUIDE = {
+    "christmas-2012-new-york": [
+        ("신나는 캐럴만 듣고 싶다면", "처음부터 32:26 전까지 들으면 돼요. 머라이어 캐리로 시작해서 켈리 클락슨, 아리아나 그란데, 시아까지 크리스마스 팝만 10곡이에요."),
+        ("잔잔한 재즈 캐럴부터 듣고 싶다면", "{32:26} 빙 크로스비의 White Christmas부터 트세요. 여기서부터 엘라 피츠제럴드, 냇 킹 콜, 프랭크 시나트라 같은 오래된 목소리로 바뀌어요."),
+        ("가사 없는 크리스마스 재즈를 찾는다면", "{49:39} 오스카 피터슨의 Christmas Waltz와 {1:06:44} 빈스 과랄디 트리오의 Christmas Time Is Here가 연주곡이에요."),
+        ("사진은 어디서 찍었나요", "자유의 여신상, 타임스스퀘어, 강 건너에서 본 맨해튼 야경이 나와요. 전부 2012년 12월 뉴욕에서 제가 찍었어요."),
+    ],
+    "mac-miller-frank-ocean": [
+        ("프랭크 오션 Blonde를 좋아한다면", "{27:41} Pink + White, {30:45} Nights, {44:54} Ivy, {49:02} Self Control, {1:04:22} White Ferrari, {1:08:30} Godspeed까지 6곡이 Blonde에 실린 곡이에요."),
+        ("channel ORANGE 시절이 더 좋다면", "{05:04} Sweet Life, {14:13} Super Rich Kids, {19:17} Lost가 앞쪽에 모여 있어요."),
+        ("맥 밀러 Swimming과 Circles를 이어 듣고 싶다면", "Swimming에서는 {09:26} What's the Use?, {23:10} Small Worlds, {1:11:26} Come Back to Earth를 골랐어요. Circles에서는 {40:09} Woods, {53:11} Good News, {58:52} Surf를 넣었어요."),
+        ("두 사람 곡은 몇 곡씩인가요", "맥 밀러 8곡, 프랭크 오션 9곡이에요. 맥 밀러의 Dang!으로 시작해서 Come Back to Earth로 끝나요."),
+    ],
+    "sunset-soul-dream-pop": [
+        ("소울부터 천천히 듣고 싶다면", "처음부터 들으면 돼요. {00:00} 크루앙빈과 리온 브리지스의 Texas Sun으로 시작해서 톰 미쉬, 브루노 메이저, 다니엘 시저로 이어져요."),
+        ("몽환적인 드림팝이 좋다면", "{34:06} 맨 아이 트러스트의 Show Me How부터 트세요. 마지막은 {48:11} 시가렛 애프터 섹스와 {52:54} 비치 하우스의 Space Song이에요."),
+        ("한국 밴드 곡도 있나요", "{40:25} 웨이브 투 어스의 seasons가 있어요."),
+        ("노을 사진은 어디서 찍었나요", "인천 영종도 구읍뱃터 쪽이에요. 근처 오션뷰 카페에서 작업하다가 해 질 때쯤 카메라를 들고 나가서 찍었어요."),
+    ],
+}
+ALBUM = {
+    "Dang! (feat. Anderson .Paak)": "The Divine Feminine", "What's the Use?": "Swimming", "Small Worlds": "Swimming", "Come Back to Earth": "Swimming",
+    "Objects in the Mirror": "Watching Movies with the Sound Off", "Woods": "Circles", "Good News": "Circles", "Surf": "Circles",
+    "Sweet Life": "channel ORANGE", "Super Rich Kids (feat. Earl Sweatshirt)": "channel ORANGE", "Lost": "channel ORANGE",
+    "Pink + White": "Blonde", "Nights": "Blonde", "Ivy": "Blonde", "Self Control": "Blonde", "White Ferrari": "Blonde", "Godspeed": "Blonde",
+}
+GENRE = {"christmas-2012-new-york": ["크리스마스 팝", "캐럴", "재즈", "소울"], "mac-miller-frank-ocean": ["힙합", "R&B"], "sunset-soul-dream-pop": ["소울", "드림팝"]}

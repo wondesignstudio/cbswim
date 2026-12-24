@@ -290,6 +290,14 @@ def ab_window(x, y, hidden, h1):
     body = ABOUT.replace("{H}", "<h1>" if h1 else '<p class="h1">').replace("{/H}", "</h1>" if h1 else "</p>")
     return win("w-ab", "ABOUT.TXT - Notepad", "note", body, x, y, 400, 370, kind="note", menu=["File", "Edit", "Search", "Help"])
 
+def guide_html(p):
+    import re
+    times = {t: f"{a} - {n}" for _, _, ts in p["parts"] for t, a, n in ts}
+    def link(m):
+        t = m.group(1); assert t in times, (p["slug"], t)
+        return f'<a href="https://www.youtube.com/watch?v={p["youtube"]}&t={secs(t)}s" rel="noopener" title="{e(times[t])}">{t}</a>'
+    return '<h2 class="h2">골라 듣기</h2>' + "".join(f'<h3 class="part-h">{e(q)}</h3><p>' + re.sub(r"\{([\d:]+)\}", link, e(a)) + "</p>" for q, a in GUIDE[p["slug"]])
+
 def list_window(p, x, y):
     yt = f"https://www.youtube.com/watch?v={p['youtube']}"
     parts = ""
@@ -304,6 +312,7 @@ def list_window(p, x, y):
 <p>{e(p['kind'])}, {p['n']}곡 · <a href="{yt}" rel="noopener">유튜브에서 듣기</a>{spotify}</p>
 <hr>{''.join('<p>' + e(s) + '</p>' for s in p['story'])}<hr>
 <h2 class="h2">곡 목록 — 곡 이름을 누르면 유튜브에서 그 곡부터 나와요</h2>{parts}
+<hr>{guide_html(p)}
 <hr><h2 class="h2">다른 플레이리스트</h2>{others}
 </div></div>"""
     return win("w-list-" + p["slug"], f"{p['doc']} - Notepad", "note", body, x, y, 450, 480, kind="note", slug=p["slug"], opened=True, menu=["File", "Edit", "Search", "Help"])
@@ -434,9 +443,9 @@ def build_playlist(p):
     yt = f"https://www.youtube.com/watch?v={p['youtube']}"
     windows = (tv_window(p, False, 100, 20) + list_window(p, 0, 0) + pl_window(130, 60, hidden=True) + common_hidden(False))
     ld = {"@context": "https://schema.org", "@graph": [ORG,
-          {"@type": "MusicPlaylist", "@id": BASE + path + "#playlist", "name": p["title"], "url": BASE + path, "description": p["desc"], "numTracks": p["n"], "inLanguage": "ko-KR",
+          {"@type": "MusicPlaylist", "@id": BASE + path + "#playlist", "name": p["title"], "url": BASE + path, "description": p["desc"], "numTracks": p["n"], "genre": GENRE[p["slug"]], "inLanguage": "ko-KR",
            "image": f"{BASE}/img/{p['hero']}-1800.webp", "creator": {"@id": BASE + "/#org"}, "sameAs": [yt] + ([p["spotify"]] if p["spotify"] else []),
-           "track": [{"@type": "MusicRecording", "name": s, "byArtist": {"@type": "MusicGroup", "name": a}} for _, _, ts in p["parts"] for _, a, s in ts]},
+           "track": [{"@type": "MusicRecording", "name": s, "byArtist": {"@type": "MusicGroup", "name": a}, **({"inAlbum": {"@type": "MusicAlbum", "name": ALBUM[s]}} if s in ALBUM else {})} for _, _, ts in p["parts"] for _, a, s in ts]},
           {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": BRAND, "item": BASE + "/"}, {"@type": "ListItem", "position": 2, "name": p["kind"], "item": BASE + path}]}]}
     write(path, page(path, f"{p['title']} | {BRAND}", p["desc"], p["hero"], ld, p["hero"], windows, here=p["slug"]))
 
@@ -446,6 +455,13 @@ def build_meta():
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + rows + "</urlset>\n")
     open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w").write(INDEXNOW_KEY)
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+    import re
+    L = [f"# {BRAND} {BRAND_EN}", "", "> 직접 찍은 사진에 실제 발매된 노래를 골라 붙이는 사진가의 유튜브 플레이리스트 채널. AI 음악은 쓰지 않아요.", "", f"- 유튜브: {YT_CHANNEL}", f"- 인스타그램: {INSTA}", f"- 문의: {INQUIRY}", ""]
+    for p in PLAYLISTS:
+        L += [f"## {p['title']}", "", f"{BASE}/playlist/{p['slug']}/", "", p["desc"], "", *p["story"], ""]
+        L += [f"- {q}: " + re.sub(r"\{([\d:]+)\}", r"\1", a) for q, a in GUIDE[p["slug"]]] + [""]
+        L += [f"{t} {a} - {n}" for _, _, ts in p["parts"] for t, a, n in ts] + [""]
+    open(os.path.join(OUT, "llms.txt"), "w").write("\n".join(L))
     err = win("w-err", "Error", "note", f'<div class="dlg">{icon("note",32)}<div><p><b>File not found</b></p><p>없는 페이지예요. 주소를 다시 확인해 주세요.</p></div></div><div class="dlg-b"><a class="btn def" href="/">OK</a></div>', 160, 120, 360, 150, top=True, can_max=False)
     open(os.path.join(OUT, "404.html"), "w").write(page("/404", f"File not found | {BRAND}", BRAND, PLAYLISTS[2]["hero"], {"@context": "https://schema.org", **ORG}, PLAYLISTS[2]["hero"], err + tv_window(PLAYLISTS[0], False, 0, 0) + pl_window(0, 0, True) + common_hidden(False), noindex=True))
     open(os.path.join(OUT, "vercel.json"), "w").write(json.dumps({"trailingSlash": True, "headers": [
