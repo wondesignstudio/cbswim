@@ -542,4 +542,11 @@ if __name__ == "__main__":
         fp = os.path.join(OUT, "img", junk)
         if os.path.exists(fp):
             os.remove(fp)
+    # 글꼴·그림은 1년 캐시라서, 글자가 바뀌면 주소도 바뀌게 내용 해시를 붙여요
+    import hashlib, re
+    ver = lambda m: m.group(0) + "?v=" + hashlib.md5(open(OUT + m.group(0), "rb").read()).hexdigest()[:8]
+    for root, _, files in os.walk(OUT):
+        for f in files:
+            if f.endswith(".html"):
+                fp = os.path.join(root, f); t = open(fp).read(); open(fp, "w").write(re.sub(r"/fonts/[a-z0-9-]+\.woff2|/img/wizard-1\.png", ver, t))
     print("built", BASE)

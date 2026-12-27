@@ -21,12 +21,12 @@
 <meta name="theme-color" content="#008080">
 <link rel="icon" href="/img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="preload" href="/fonts/galmuri11.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/galmuri11.woff2?v=af9c87b1" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/img/xmas-liberty-1800.webp" as="image" fetchpriority="high">
 <style>
-@font-face{font-family:GalMono;src:url(/fonts/galmurimono11.woff2) format('woff2');font-display:swap}
-@font-face{font-family:Galmuri;src:url(/fonts/galmuri11.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:Galmuri;src:url(/fonts/galmuri11-bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:GalMono;src:url(/fonts/galmurimono11.woff2?v=68d9e942) format('woff2');font-display:swap}
+@font-face{font-family:Galmuri;src:url(/fonts/galmuri11.woff2?v=af9c87b1) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Galmuri;src:url(/fonts/galmuri11-bold.woff2?v=477dd529) format('woff2');font-weight:700;font-display:swap}
 :root{--face:#c0c0c0;--hi:#fff;--sh:#808080;--dk:#000;--lt:#dfdfdf;--navy:#000080;--teal:#008080;--sel:#000080}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
@@ -877,7 +877,7 @@ var AG=(function(){
   hit.addEventListener('click',function(){if(hit._m){hit._m=false;return}if(casting)return;if(bal){hush_();return}SFX.menu();if(asleep){asleep=false;go('wake',function(){menu('앗, 깜빡 잠들었네요.\n뭐 꺼내 드릴까요?')});return}menu()});
   hit.addEventListener('contextmenu',function(e){e.preventDefault();if(e.pointerType==='touch')return;ctx_(e.clientX,e.clientY)})}
  function ctx_(a,b){popup([{t:'Talk',f:function(){asleep=false;menu()}},{t:'Do Magic',f:function(){cast(function(){})}},{t:'Move to Corner',f:function(){delete me.r;delete me.b;store('st94-agent',me);lay_()}},0,{t:'Hide',f:bye}],a,b)}
- function ready_(f){if(img){f();return}var m=new Image();m.onload=function(){img=m;f()};m.src='/img/wizard-1.png'}
+ function ready_(f){if(img){f();return}var m=new Image();m.onload=function(){img=m;f()};m.src='/img/wizard-1.png?v=55ee56df'}
  function come(then){if(on)return;ready_(function(){if(on)return;if(!el)build();on=true;fit_='hat';want='hat';asleep=false;q=[];cur=null;cover=false;el.hidden=false;el.style.visibility='';lay_();sync();if(!cover)SFX.sparkle();go('show',function(){if(then&&!cover)then()})})}
  function bye(){if(!on||casting)return;me.hid=1;store('st94-agent',me);asleep=false;bare_();function out(){hush_();SFX.sparkle();go('hide',function(){on=false;clearTimeout(tm);el.hidden=true})}say('다시 부르려면\nStart 메뉴에서 찾아 주세요.',null,{ms:2600,then:out});if(!bal)out()}
  function call(){hideMenus();if(on){asleep=false;menu();return}me.hid=0;store('st94-agent',me);come(function(){go('wave');menu('부르셨어요?\n뭐 꺼내 드릴까요?')})}
