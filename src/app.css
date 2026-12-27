@@ -164,3 +164,18 @@ select.in{appearance:none;padding-right:20px;background:#fff url("DDARROW") righ
  .act{display:grid;grid-template-columns:64px 64px;gap:10px}.act button{height:40px}.act .fire{height:64px;color:#c00000;font-weight:700}.act [data-c="162"]{height:64px}
  .dm{justify-content:flex-start}.dm canvas{width:min(100cqw,calc(133.33cqh - 236px))}
 }
+
+/* 호랑이 마법사 */
+.agent{position:fixed;z-index:8700;pointer-events:none}.agent[hidden]{display:none}
+.agent canvas{display:block;image-rendering:pixelated}
+.agent button{position:absolute;left:23%;right:14%;top:7%;bottom:0;pointer-events:auto;touch-action:none;outline:none}
+.agent button:focus-visible{outline:1px dotted #fff;box-shadow:0 0 0 1px #000}
+.abal{position:fixed;z-index:8710;max-width:calc(100vw - 8px);border:8px solid transparent;border-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAARCAYAAAA7bUf6AAAAcklEQVR4Xu2UUQ7AIAhD6S7i/Y+1k7C4DVPUbODXPtY/iTyhSYWM0kmtF7jgDiKiqvsrAyj1TuvdqCMEuF46H2oTGyQMMDGojpQGOD9Q3DrLYk+W9UNGfcsT3FlIyzJk66RBHEL2JAzqU9x/BS6dD3J9B8G9GmIMTfmkAAAAAElFTkSuQmCC) 8 fill;image-rendering:pixelated;padding:3px 10px 3px 5px;color:#000;line-height:19px}
+.abal p{padding:0 2px}.abal .l{display:block;white-space:nowrap}
+.abal .o{margin-top:9px}
+.abal .o button{display:block;position:relative;width:100%;min-width:176px;padding:3px 6px 3px 18px;text-align:left;white-space:nowrap;outline:none}
+.abal .o button::before{content:"";position:absolute;left:3px;top:9px;width:7px;height:7px;background:#000080}
+.abal .o button:hover,.abal .o button:focus-visible{background:#000080;color:#fff}.abal .o button:hover::before,.abal .o button:focus-visible::before{background:#ffffe1}
+.abal .tl{position:absolute;bottom:-24px;height:17px}.abal .tl svg{display:block}
+body.modal .agent,body.modal .abal{visibility:hidden}
+@media (max-width:760px){.abal .o button{padding-top:8px;padding-bottom:8px}.abal .o button::before{top:14px}.abal .o{margin-top:5px}}
